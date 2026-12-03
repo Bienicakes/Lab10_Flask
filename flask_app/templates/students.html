@@ -1,0 +1,48 @@
+﻿{% extends 'base.html' %}
+{% block title %}Students Directory - Flask Portal{% endblock %}
+{% block content %}
+<h2>Registered Students Directory</h2>
+<p><strong>Total Students: {{ students | length }}</strong></p>
+
+<ul>
+    {% for student in students %}
+        <li style="margin-bottom: 8px;">
+            <strong>{{ student.full_name }}</strong> ({{ student.email }}) &mdash; {{ student.student_id }} [{{ student.section }}]
+            {% if current_user.role == 'admin' %}
+                <form method="POST" action="{{ url_for('delete_student', student_id=student.id) }}" style="display:inline; margin-left: 8px;">
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>
+
+{% if current_user.role == 'admin' %}
+    <hr>
+    <h3>Add New Student (Admin Only)</h3>
+    <form method="POST" action="{{ url_for('add_student') }}">
+        {{ form.hidden_tag() }}
+        <div>
+            {{ form.full_name.label }}
+            {{ form.full_name(class_="input-field", placeholder="Full Name") }}
+        </div>
+        <div>
+            {{ form.email.label }}
+            {{ form.email(class_="input-field", placeholder="student@tup.edu.ph") }}
+        </div>
+        <div>
+            {{ form.student_id.label }}
+            {{ form.student_id(class_="input-field", placeholder="TUPM-26-XXXX") }}
+        </div>
+        <div>
+            {{ form.section.label }}
+            {{ form.section(class_="input-field") }}
+        </div>
+        <div>
+            {{ form.submit(class_="btn btn-primary") }}
+        </div>
+    </form>
+{% else %}
+    <p><em>Viewer Mode: Log in with an Admin account to add or delete student records.</em></p>
+{% endif %}
+{% endblock %}

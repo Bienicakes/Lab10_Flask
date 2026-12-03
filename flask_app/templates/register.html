@@ -1,0 +1,31 @@
+﻿{% extends 'base.html' %}
+{% block title %}Register - Flask Portal{% endblock %}
+{% block content %}
+<h2>Create a New Account</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <div>
+        {{ form.email.label }}
+        {{ form.email(size=30, class_="input-field", placeholder="Enter your email") }}
+        <span class="helper-text">{{ form.email.description }}</span>
+        {% for err in form.email.errors %}<span class="flash-error">{{ err }}</span>{% endfor %}
+    </div>
+    <div>
+        {{ form.password.label }}
+        {{ form.password(size=30, class_="input-field", placeholder="Enter your password") }}
+        {% for err in form.password.errors %}<span class="flash-error">{{ err }}</span>{% endfor %}
+    </div>
+    <div>
+        {{ form.confirm_password.label }}
+        {{ form.confirm_password(size=30, class_="input-field", placeholder="Confirm your password") }}
+        {% for err in form.confirm_password.errors %}<span class="flash-error">{{ err }}</span>{% endfor %}
+    </div>
+    <div>
+        {{ form.role.label }}
+        {{ form.role(class_="input-field") }}
+    </div>
+    <div>
+        {{ form.submit(class_="btn btn-primary") }}
+    </div>
+</form>
+{% endblock %}
